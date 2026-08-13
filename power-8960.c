@@ -72,7 +72,8 @@ static int process_video_encode_hint(void* metadata) {
     if (video_encode_metadata.state == 1) {
         if (is_interactive_governor(governor)) {
             int resource_values[] = {TR_MS_30, HISPEED_LOAD_90, HS_FREQ_1026,
-                                     THREAD_MIGRATION_SYNC_OFF, INTERACTIVE_IO_BUSY_OFF};
+                                     THREAD_MIGRATION_SYNC_OFF, INTERACTIVE_IO_BUSY_OFF,
+                                     CPUS_ONLINE_MIN_4};
             perform_hint_action(video_encode_metadata.hint_id, resource_values,
                                 ARRAY_SIZE(resource_values));
             return HINT_HANDLED;
